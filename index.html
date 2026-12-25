@@ -2,820 +2,98 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HOPERION</title>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+<meta name="description" content="All for the sake of one promise.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HOPERION">
+<meta property="og:description" content="All for the sake of one promise.">
+<meta property="og:url" content="https://kumakunna.github.io/hoperion/">
+<meta property="og:image" content="https://kumakunna.github.io/hoperion/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preload" href="img/bloom.webp" as="image">
 <style>
-:root {
-  --bg:     #050505;
-  --bg2:    #0e0e0e;
-  --bg3:    #161616;
-  --border: #1e1e1e;
-  --text:   #e8e8e8;
-  --muted:  #888;
-  --green:  #44ee88;
-  --red:    #ee3344;
-  --yellow: #ffcc44;
-  --orange: #ff8844;
-}
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'Shippori Mincho',serif;line-height:1.8;overflow-x:hidden;}
+@font-face{font-family:"Cormorant H";src:url(font/cormorant-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Cormorant H";src:url(font/cormorant-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shippori H";src:url(font/shippori-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#000;--text:#f4f1ec;--dim:#a9a19a;--red:#c8202f;--line:#f4f1ec}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--ink);color:var(--text);font-family:"Cormorant H","Shippori H","Hiragino Mincho ProN","Yu Mincho",serif;-webkit-font-smoothing:antialiased}
+main{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;place-items:center;isolation:isolate}
 
-/* ===== ヘッダー ===== */
-header{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  background:rgba(5,5,5,0.96);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 40px;height:56px;
-  backdrop-filter:blur(12px);
-}
-.h-logo{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:8px;color:#fff;font-weight:400;}
-.h-nav{display:flex;align-items:center;gap:8px;}
-.h-chip{
-  padding:4px 14px;border-radius:20px;font-size:12px;font-weight:700;
-  letter-spacing:1.5px;cursor:pointer;border:none;
-  font-family:'Noto Sans JP',sans-serif;transition:all 0.2s;
-}
-.hc-online {background:rgba(68,238,136,0.15);border:1px solid rgba(68,238,136,0.4);color:var(--green);}
-.hc-offline{background:rgba(60,60,60,0.3);border:1px solid #2a2a2a;color:var(--muted);}
-.hc-day   {background:rgba(255,255,255,0.06);border:1px solid #2a2a2a;color:#aaa;}
-.hc-day.r {background:rgba(238,51,68,0.12);border-color:rgba(238,51,68,0.3);color:var(--red);}
-.hc-day.y {background:rgba(255,204,68,0.12);border-color:rgba(255,204,68,0.3);color:var(--yellow);}
-.hc-nav   {background:none;border:1px solid #2a2a2a;color:#888;}
-.hc-nav:hover{color:#fff;border-color:#444;}
-.hc-nav.active{color:#fff;border-color:#555;background:rgba(255,255,255,0.06);}
+/* 花：上・下・まん中 */
+.field{position:absolute;left:0;right:0;height:max(15.7vw,27vh);background-repeat:no-repeat;background-size:cover;z-index:-2;opacity:0;animation:in 2.6s .1s ease-out forwards}
+.top{top:0;background-image:url(img/top.webp);background-position:50% 0}
+.bottom{bottom:0;background-image:url(img/bottom.webp);background-position:50% 100%}
+.bloom{position:absolute;z-index:-1;left:50%;top:50%;width:min(920px,150vw);aspect-ratio:920/700;transform:translate(-50%,-44%);background:url(img/bloom.webp) center/contain no-repeat;mix-blend-mode:screen;opacity:0;animation:bloom 3.4s .3s cubic-bezier(.2,.6,.2,1) forwards}
 
-/* ===== ヒーロー ===== */
-.hero{
-  min-height:100vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  text-align:center;padding:80px 24px 60px;
-  position:relative;overflow:hidden;
-}
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background:rgba(0,0,0,0.2);
-  pointer-events:none;
-}
-.hero-logo{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(100px,16vw,200px);
-  letter-spacing:10px;line-height:0.9;
-  color:#fff;
-  text-shadow:0 0 80px rgba(255,255,255,0.05);
-}
-.hero-sub{
-  margin-top:20px;
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;font-weight:300;
-  font-size:clamp(18px,2.5vw,26px);
-  color:#aaa;letter-spacing:3px;
-}
-.hero-scroll{
-  position:absolute;bottom:40px;
-  font-size:11px;letter-spacing:4px;color:#333;
-  animation:fadeup 2s infinite;
-}
-@keyframes fadeup{0%,100%{opacity:0.3;transform:translateY(4px);}50%{opacity:0.7;transform:translateY(0);}}
+/* わくの線（題の絵と同じ形） */
+.frame{position:absolute;left:clamp(14px,2vw,36px);right:clamp(14px,2vw,36px);height:40px;display:flex;opacity:0;animation:in 1.6s 1.1s ease-out forwards}
+.frame i{display:block;height:100%}
+.frame i:nth-child(1),.frame i:nth-child(5){flex:1 1 31%}
+.frame i:nth-child(3){flex:1 1 34%}
+.frame i:nth-child(2),.frame i:nth-child(4){flex:0 0 clamp(26px,3vw,56px)}
+.f1{top:28px}
+.f1 i:nth-child(1),.f1 i:nth-child(5){border-bottom:2px solid var(--line)}
+.f1 i:nth-child(3){border-top:2px solid var(--line)}
+.f2{bottom:28px}
+.f2 i:nth-child(1),.f2 i:nth-child(5){border-top:2px solid var(--line)}
+.f2 i:nth-child(3){border-bottom:2px solid var(--line)}
+.frame svg{display:block;width:100%;height:100%;overflow:visible}
+.frame line{stroke:var(--line);stroke-width:2;vector-effect:non-scaling-stroke}
 
-/* ===== ライブステータス ===== */
-#live-stats{
-  background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:32px 40px;
-}
-.ls-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);}
-.ls-item{background:var(--bg2);padding:24px 32px;text-align:center;}
-.ls-label{font-size:11px;letter-spacing:3px;color:var(--muted);margin-bottom:8px;}
-.ls-val{font-family:'Shippori Mincho',serif;font-weight:700;font-size:72px;line-height:1;color:#fff;}
-.ls-val.g{color:var(--green);}
-.ls-val.r{color:var(--red);}
+/* まん中 */
+.c{position:relative;width:min(1120px,88vw);text-align:center;padding:24px 0}
+h1 img{display:block;width:min(872px,84vw);height:auto;margin:0 auto;opacity:0;animation:in 1.8s .5s ease-out forwards}
+.tag{font-weight:400;font-size:clamp(23px,5.4vw,70px);line-height:1.15;letter-spacing:.005em;margin-top:clamp(14px,3.6vh,46px);white-space:nowrap;opacity:0;animation:in 1.8s .9s ease-out forwards}
+.rule{height:3px;width:100%;margin:clamp(12px,2.2vh,24px) auto 0;background:var(--line);transform:scaleX(0);animation:rule 1.6s 1.2s cubic-bezier(.2,.7,.1,1) forwards}
+.now{margin-top:clamp(26px,5.2vh,56px);opacity:0;animation:in 1.6s 1.8s ease-out forwards}
+.now b{display:block;font-family:"Shippori H","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:400;font-size:clamp(20px,2.3vw,28px);letter-spacing:.62em;text-indent:.62em}
+.now p{font-family:"Shippori H","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--dim);font-size:clamp(14px,1.2vw,16px);letter-spacing:.12em;margin-top:12px}
+.links{display:inline-flex;align-items:center;gap:clamp(18px,2.4vw,30px);margin-top:22px}
+.links::before,.links::after{content:"";width:9px;height:11px;background:var(--red);clip-path:polygon(0 0,100% 50%,0 100%)}
+.links::after{transform:scaleX(-1)}
+.links a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;color:var(--text);text-decoration:none;font-size:20px;letter-spacing:.16em;text-indent:.16em}
+.links a span{border-bottom:1px solid transparent;transition:border-color .2s}
+.links a:hover span,.links a:focus-visible span{border-bottom-color:var(--red)}
+.links a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 
-/* ===== イベントバナー ===== */
-#ev-banner{display:none;background:rgba(255,136,68,0.08);border-bottom:1px solid rgba(255,136,68,0.2);padding:10px 40px;text-align:center;}
-#ev-banner-text{font-size:14px;color:var(--orange);letter-spacing:2px;}
-
-/* ===== セクション共通 ===== */
-.section{padding:80px 40px;max-width:900px;margin:0 auto;}
-.section-sm{padding:60px 40px;max-width:900px;margin:0 auto;}
-.section-wide{padding:80px 40px;max-width:1100px;margin:0 auto;}
-
-.sec-eyebrow{font-size:12px;letter-spacing:4px;color:#999;margin-bottom:12px;}
-.sec-title{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(36px,6vw,72px);letter-spacing:4px;
-  color:#fff;line-height:1;margin-bottom:32px;
-}
-.sec-divider{width:40px;height:1px;background:#2a2a2a;margin-bottom:32px;}
-
-/* ===== アバウト ===== */
-.about-body{
-  font-family:'Cormorant Garamond',serif;font-weight:300;
-  font-size:clamp(16px,1.8vw,20px);line-height:2.2;color:#bbb;
-  text-align:center;
-}
-.about-body p{margin-bottom:1.2em;}
-.about-em{color:#bbb;font-style:italic;}
-.about-tags{
-  margin-top:40px;display:flex;justify-content:space-between;
-  font-size:12px;letter-spacing:3px;color:#777;
-}
-
-/* ===== セパレーターヒーロー ===== */
-.hero2{
-  padding:100px 24px;text-align:center;
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  background:var(--bg2);
-}
-.hero2-logo{
-  font-family:'Cormorant Garamond',serif;font-weight:300;
-  font-size:clamp(60px,10vw,120px);letter-spacing:8px;color:#fff;opacity:0.06;
-}
-.hero2-sub{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:clamp(14px,2vw,18px);color:#333;letter-spacing:4px;margin-top:16px;
-}
-
-/* ===== オーバービュー ===== */
-.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
-.ov-block h3{
-  font-size:11px;letter-spacing:3px;color:var(--muted);
-  margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);
-}
-.ov-block p{font-size:15px;color:#aaa;line-height:1.8;}
-.ov-block p strong{color:#e0e0e0;}
-
-/* ===== ルールセクション ===== */
-.rule-section{padding:60px 0;border-bottom:1px solid var(--border);}
-.rule-section:last-child{border-bottom:none;}
-.rule-title{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(28px,4vw,48px);letter-spacing:4px;
-  color:#fff;margin-bottom:24px;
-}
-.rule-list{list-style:none;}
-.rule-list li{
-  padding:10px 0;border-bottom:1px solid var(--border);
-  font-size:16px;color:#aaa;line-height:1.7;
-  display:flex;gap:12px;
-}
-.rule-list li::before{content:'—';color:#333;flex-shrink:0;}
-.rule-note{
-  margin-top:16px;font-size:15px;color:#aaa;letter-spacing:1px;
-}
-.rule-note a{color:#ccc;text-decoration:underline;}
-
-/* ===== 賞金 ===== */
-.prize-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
-.prize-item{
-  background:var(--bg2);border:1px solid var(--border);border-radius:2px;
-  padding:16px 18px;
-}
-.prize-label{font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:1px;}
-.prize-val{
-  font-family:'Bebas Neue',sans-serif;font-size:28px;
-  line-height:1;color:var(--yellow);
-}
-
-/* ===== プレイヤーセクション ===== */
-#player-section{padding:80px 40px;max-width:1100px;margin:0 auto;}
-.player-sec-title{
-  font-family:'Cormorant Garamond',serif;font-weight:400;
-  font-size:clamp(36px,5vw,64px);letter-spacing:6px;
-  color:#fff;margin-bottom:8px;
-}
-.player-sec-sub{font-size:14px;letter-spacing:3px;color:#999;margin-bottom:32px;}
-
-/* タブ */
-.player-tabs{display:flex;gap:8px;margin-bottom:24px;}
-.ptab{
-  background:none;border:1px solid var(--border);color:var(--muted);
-  font-size:12px;letter-spacing:2px;padding:6px 16px;cursor:pointer;
-  font-family:'Shippori Mincho',serif;transition:all 0.2s;border-radius:2px;
-}
-.ptab:hover{color:#fff;border-color:#444;}
-.ptab.active{color:#fff;border-color:#555;background:rgba(255,255,255,0.05);}
-
-/* プレイヤーグリッド */
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;}
-.pc{
-  background:var(--bg2);border:1px solid var(--border);border-radius:2px;
-  padding:16px;cursor:pointer;transition:border-color 0.2s;
-  position:relative;overflow:hidden;
-}
-.pc::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;}
-.pc.alive::before  {background:var(--green);}
-.pc.zombie::before {background:var(--red);}
-.pc.down::before   {background:var(--yellow);}
-.pc.dead::before   {background:#1e1e1e;}
-.pc:hover{border-color:#2a2a2a;}
-
-.pc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.badge{font-size:10px;font-weight:600;letter-spacing:2px;padding:2px 7px;border-radius:2px;font-family:'Shippori Mincho',serif;}
-.b-alive {background:rgba(68,238,136,0.12);color:var(--green);}
-.b-zombie{background:rgba(238,51,68,0.12); color:var(--red);}
-.b-down  {background:rgba(255,204,68,0.12);color:var(--yellow);}
-.b-dead  {background:rgba(40,40,40,0.5);   color:var(--muted);}
-.pc-online{font-size:10px;letter-spacing:1px;display:flex;align-items:center;gap:4px;}
-.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
-.dot.on{background:var(--green);}
-.dot.off{background:var(--muted);}
-
-.pc-name{font-weight:700;font-size:18px;margin-bottom:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pc-name.dead{color:var(--muted);}
-
-.pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:10px;}
-.ps{text-align:center;background:rgba(255,255,255,0.02);padding:6px 4px;border-radius:2px;}
-.ps-l{font-size:9px;color:var(--muted);letter-spacing:1px;margin-bottom:2px;}
-.ps-v{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;line-height:1;}
-
-.life-row{display:flex;gap:3px;}
-.ld    {width:7px;height:7px;border-radius:50%;background:var(--green);}
-.ld.off{background:#1e1e1e;border:1px solid #2a2a2a;}
-
-/* ===== モーダル ===== */
-#overlay{
-  display:none;position:fixed;inset:0;z-index:300;
-  background:rgba(0,0,0,0.9);align-items:center;justify-content:center;
-}
-#overlay.show{display:flex;}
-#modal{
-  background:var(--bg2);border:1px solid var(--border);border-radius:2px;
-  width:90%;max-width:500px;max-height:88vh;overflow-y:auto;
-  animation:mfi 0.18s ease;
-}
-@keyframes mfi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.mh{display:flex;justify-content:space-between;align-items:flex-start;padding:24px 24px 0;}
-.mn{font-weight:600;font-size:32px;line-height:1;font-family:'Shippori Mincho',serif;}
-.mc{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;padding:4px;}
-.ms{padding:6px 24px 18px;font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:4px;font-style:italic;}
-.mb{padding:0 24px 24px;}
-.ms-sec{margin-bottom:20px;}
-.ms-title{font-size:10px;letter-spacing:3px;color:var(--muted);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);}
-.ms-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
-.ms-i{background:var(--bg3);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;border-radius:2px;}
-.ms-lbl{font-size:12px;color:var(--muted);}
-.ms-v{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;line-height:1;}
-
-/* ===== フッター ===== */
-footer{
-  border-top:1px solid var(--border);
-  padding:32px 40px;
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;color:#666;letter-spacing:2px;font-family:'Cormorant Garamond',serif;
-}
-
-/* ===== モバイル対応 ===== */
-@media (max-width: 768px) {
-  header {
-    padding: 0 16px;
-    height: 52px;
-  }
-  .h-logo { font-size: 18px; letter-spacing: 3px; }
-  .h-nav { gap: 4px; }
-  .h-chip { font-size: 10px; padding: 3px 8px; letter-spacing: 1px; }
-
-  /* ヒーロー */
-  [style*="height:75vh"] {
-    height: 60vw !important;
-    min-height: 280px;
-  }
-
-  /* ライブステータス */
-  #live-stats { padding: 0; }
-  .ls-inner { grid-template-columns: repeat(3,1fr); }
-  .ls-item { padding: 16px 8px; }
-  .ls-val { font-size: 48px; }
-  .ls-label { font-size: 10px; }
-
-  /* セクション */
-  .section, .section-sm, .section-wide, #player-section {
-    padding: 48px 16px !important;
-  }
-  .sec-title { font-size: clamp(28px,8vw,48px); }
-
-  /* アバウト */
-  .about-body { font-size: 15px; }
-  .about-tags { font-size: 10px; }
-
-  /* オーバービュー */
-  .ov-grid { grid-template-columns: 1fr; gap: 24px; }
-
-  /* 賞金グリッド */
-  .prize-grid { grid-template-columns: 1fr 1fr; }
-
-  /* プレイヤーグリッド */
-  .pgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pc { padding: 12px; }
-  .pc-name { font-size: 14px; }
-  .ps-v { font-size: 20px; }
-
-  /* SNSリンク */
-  [style*="display:flex;gap:16px;flex-wrap:wrap"] {
-    gap: 8px !important;
-  }
-
-  /* フッター */
-  footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px 16px; }
-
-  /* モーダル */
-  #modal { width: 95%; }
-  .ms-g { grid-template-columns: 1fr; }
-
-  /* ルールリスト */
-  .rule-list li { font-size: 14px; }
-  .rule-title { font-size: clamp(22px,6vw,36px); }
-
-  /* ヘッダーナビ スマホでは一部非表示 */
-  .h-chip.hc-nav { display: none; }
-  /* ONLINEとDAYSは表示 */
-  #h-sv, #h-day { display: flex; }
-}
-
-@media (max-width: 480px) {
-  .pgrid { grid-template-columns: 1fr; }
-  .ls-val { font-size: 40px; }
-  .prize-grid { grid-template-columns: 1fr; }
-  .h-chip { font-size: 9px; padding: 2px 6px; }
-}
+@keyframes in{to{opacity:1}}
+@keyframes bloom{from{opacity:0;transform:translate(-50%,-44%) scale(.97)}to{opacity:1;transform:translate(-50%,-44%) scale(1)}}
+@keyframes rule{to{transform:scaleX(1)}}
+@media (max-width:640px){.rule{height:2px}.bloom{transform:translate(-50%,-50%);width:138vw}@keyframes bloom{from{opacity:0;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}}
+@media (max-height:560px){.now{margin-top:16px}.now p{display:none}.links{margin-top:6px}.tag{font-size:clamp(20px,6vh,34px)}h1 img{width:min(560px,60vw)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 </head>
 <body>
+<main>
+  <div class="field top" aria-hidden="true"></div>
+  <div class="field bottom" aria-hidden="true"></div>
+  <div class="bloom" aria-hidden="true"></div>
 
-<!-- ヘッダー -->
-<header>
-  <div class="h-logo">HOPERION</div>
-  <div class="h-nav">
-    <span id="h-sv" class="h-chip hc-offline">○ OFFLINE</span>
-    <span id="h-day" class="h-chip hc-day">DAYS —</span>
-    <button class="h-chip hc-nav active" onclick="scrollTo2('about')">ABOUT</button>
-    <button class="h-chip hc-nav" onclick="scrollTo2('rules')">RULES</button>
-    <button class="h-chip hc-nav" onclick="scrollTo2('news')">NEWS</button>
-    <button class="h-chip hc-nav" onclick="scrollTo2('players')">PLAYERS</button>
-  </div>
-</header>
+  <div class="frame f1" aria-hidden="true"><i></i><i><svg viewBox="0 0 10 10" preserveAspectRatio="none"><line x1="0" y1="9.75" x2="10" y2=".25"/></svg></i><i></i><i><svg viewBox="0 0 10 10" preserveAspectRatio="none"><line x1="0" y1=".25" x2="10" y2="9.75"/></svg></i><i></i></div>
 
-<!-- ヒーロー -->
-<!-- ヒーロー画像セクション -->
-<div style="margin-top:56px;position:relative;height:75vh;overflow:hidden;">
-  <!-- 背景画像 -->
-  <img src="https://raw.githubusercontent.com/kumakunna/hoperion/main/Hoperion.png"
-    style="width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.9;display:block;">
-  <!-- オーバーレイ -->
-  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.15);"></div>
-  <!-- 四隅テキスト -->
-  <div style="position:absolute;top:28px;left:40px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">MULTIPLAYER</div>
-  <div style="position:absolute;top:28px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">MINECRAFT</div>
-  <div style="position:absolute;top:28px;right:40px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">ZOMBIE SURVIVAL</div>
-  <div style="position:absolute;bottom:28px;left:40px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">50DAYS</div>
-  <div style="position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">KUMAKUNN PRESENTS</div>
-  <div style="position:absolute;bottom:28px;right:40px;font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:#999;">THE LAST ONE</div>
-
-</div>
-
-<!-- ライブステータス -->
-<div id="live-stats">
-  <div class="ls-inner">
-    <div class="ls-item">
-      <div class="ls-label">CURRENT DAY</div>
-      <div class="ls-val" id="ls-day">0</div>
-    </div>
-    <div class="ls-item">
-      <div class="ls-label">SURVIVOR</div>
-      <div class="ls-val g" id="ls-sv">0</div>
-    </div>
-    <div class="ls-item">
-      <div class="ls-label">ZOMBIE</div>
-      <div class="ls-val r" id="ls-zb">0</div>
-    </div>
-  </div>
-</div>
-
-<!-- イベントバナー -->
-<div id="ev-banner">
-  <div id="ev-banner-text">⚡ EVENT ACTIVE</div>
-</div>
-
-<!-- アバウト -->
-<div id="about" class="section" style="text-align:center;padding-top:100px;">
-  <div class="sec-eyebrow">ABOUT</div>
-  <div class="sec-title">HOPERION<br><span style="font-size:0.5em;letter-spacing:2px;color:#555;">（ホペリオン）とは</span></div>
-  <div class="about-body">
-    <p class="about-em">All for the sake of one promise.<br>すべては、たった一つの約束のために。</p>
-    <p>廃墟となった都市に、あなたは立っている。</p>
-    <p>かつてここは希望と呼ばれた場所だった。<br>三人の研究者が夢を追い、笑い、そして失った場所。</p>
-    <p>撃つか。隠れるか。信じるか。裏切るか。<br>すべての選択が、あなたの運命を決める。</p>
-    <p>生き残った最後の一人が<br>この物語の「答え」となる。</p>
-    <p style="margin-top:40px;font-size:18px;color:#bbb;letter-spacing:2px;line-height:2;">
-      HOPERION<br>
-      Hope, and Oblivion.<br>
-      希望のために、今を忘れろ。<br>
-      ――そして、生き残れ。
-    </p>
-  </div>
-  <div class="about-tags">
-    <span>LAST FIGHT</span>
-    <span>ZOMBIE SURVIVAL</span>
-  </div>
-</div>
-
-<!-- 画像セクション（後で追加） -->
-<div id="image-section" style="display:none;width:100%;max-height:600px;overflow:hidden;">
-  <img id="hero-image" src="" alt="HOPERION" style="width:100%;object-fit:cover;opacity:0.85;">
-</div>
-
-<!-- セパレーター -->
-<div style="height:40px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);"></div>
-
-<!-- オーバービュー -->
-<div id="rules" class="section" style="padding-top:100px;">
-  <div class="sec-eyebrow">KUMAKUNNA PRESENTS</div>
-  <div class="sec-title">OVERVIEW</div>
-  <div class="ov-grid" style="margin-bottom:48px;">
-    <div class="ov-block">
-      <h3>GAME</h3>
-      <p><strong>MINECRAFT</strong></p>
-    </div>
-    <div class="ov-block">
-      <h3>日程</h3>
-      <p><strong>2026 summer（予定）</strong></p>
+  <div class="c">
+    <h1><img src="img/title.svg" width="871" height="140" alt="HOPERION"></h1>
+    <p class="tag" lang="en">All for the sake of one promise.</p>
+    <div class="rule" aria-hidden="true"></div>
+    <div class="now">
+      <b>準備中</b>
+      <p>サイトを作り直しています。</p>
+      <nav class="links" aria-label="リンク">
+        <a href="https://x.com/HOPERION_GAME" target="_blank" rel="noopener"><span>X</span></a>
+        <a href="https://discord.gg/Jh2fy7PVP3" target="_blank" rel="noopener"><span>Discord</span></a>
+      </nav>
     </div>
   </div>
 
-  <!-- ルールセクション群 -->
-  <div class="rule-section">
-    <div class="rule-title">プレイ時間</div>
-    <ul class="rule-list">
-      <li>セクション一つの時間は約5時間</li>
-    </ul>
-    <div style="margin-top:16px;">
-      <div class="ov-block" style="margin-bottom:16px;">
-        <h3>セッション方式</h3>
-        <p>セッション1〜5 +overtime</p>
-      </div>
-      <div class="ov-block">
-        <h3>サーバー</h3>
-        <p>専用サーバー（運営管理）<br>バージョン：Minecraft 1.20.1 / Forge</p>
-      </div>
-    </div>
-    <p class="rule-note">詳しい情報は <a href="https://discord.gg/am75JBJ2w7">Discord サーバー</a> にて</p>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">参加方法</div>
-    <ul class="rule-list">
-      <li>Discordの公式サーバーに参加</li>
-      <li>応募フォームに必要事項を記入</li>
-      <li>抽選結果はDiscord DMにて通知</li>
-      <li>当選者にはModpack及び手順書を送付</li>
-    </ul>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">参加条件</div>
-    <ul class="rule-list">
-      <li>中学生以上</li>
-      <li>Discordアカウントを持っていること</li>
-      <li>Minecraft Java Edition（1.20.1）が使用できること</li>
-      <li>Modpackを導入できる環境（アプリ版CurseForge）があること</li>
-      <li>テストサーバーでの動作確認が完了していること</li>
-      <li>配信・録画は自由（トラブル対策として録画推奨）</li>
-    </ul>
-    <p class="rule-note">詳細は <a href="https://discord.gg/am75JBJ2w7">Discord サーバー</a> にて</p>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">復活ルール</div>
-    <ul class="rule-list">
-      <li>各プレイヤーは最大3回まで復活可能</li>
-      <li>4回目の死亡でゾンビモードに</li>
-      <li>死亡から5日後に復活回数が自動回復</li>
-      <li>復活時の初期装備：ハンドガン・弾薬120発・パン32個</li>
-      <li>計画書2枚と交換で復活回数+1が可能</li>
-    </ul>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">PvPルール</div>
-    <ul class="rule-list">
-      <li>企画開始から終了までPvP常時許可（イベントで停止）</li>
-      <li>不意打ち・待ち伏せ・物資強奪すべて可</li>
-      <li>同盟・裏切り・交渉はすべて自由</li>
-      <li>サーバー停止30分前にPvP停止</li>
-      <li>サーバー起動30分後にPvP再開</li>
-    </ul>
-    <p class="rule-note">詳細はDiscordサーバーにて</p>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">禁止事項</div>
-    <ul class="rule-list">
-      <li>チート・外部ツールの使用</li>
-      <li>バグ・不具合の悪用</li>
-      <li>企画外での情報共有（ゴースティング）</li>
-      <li>運営が許可していないMODの使用</li>
-      <li>意図的なサーバークラッシュの誘発</li>
-      <li>違反者は即脱落・賞金剥奪</li>
-    </ul>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">ゾンビモード</div>
-    <ul class="rule-list">
-      <li>40日以前に脱落するとゾンビモードに</li>
-      <li>ゾンビモード中はゾンビに襲われなくなる</li>
-      <li>プレイヤーを倒すごとに報酬あり（3キルごとに100円）</li>
-    </ul>
-    <p class="rule-note">詳細は <a href="https://discord.gg/am75JBJ2w7">Discord サーバー</a> にて</p>
-  </div>
-
-  <div class="rule-section">
-    <div class="rule-title">賞金事項</div>
-    <div class="prize-grid">
-      <div class="prize-item">
-        <div class="prize-label">優勝賞金（1名）</div>
-        <div class="prize-val">¥10,000</div>
-      </div>
-      <div class="prize-item">
-        <div class="prize-label">計画書ボーナス（最大）</div>
-        <div class="prize-val">¥7,000</div>
-      </div>
-      <div class="prize-item">
-        <div class="prize-label">ゾンビキルボーナス</div>
-        <div class="prize-val">3kill/¥100</div>
-      </div>
-      <div class="prize-item">
-        <div class="prize-label">最多キル</div>
-        <div class="prize-val">¥500</div>
-      </div>
-      <div class="prize-item">
-        <div class="prize-label">MVPプレイヤー予想的中</div>
-        <div class="prize-val">¥500</div>
-      </div>
-      <div class="prize-item">
-        <div class="prize-label">ラストサバイバーボーナス</div>
-        <div class="prize-val">¥500</div>
-      </div>
-    </div>
-    <p class="rule-note" style="margin-top:16px;">詳細はDiscordサーバーにて</p>
-  </div>
-</div>
-
-<!-- NEWSセクション -->
-<div id="news" style="border-top:1px solid var(--border);">
-  <div class="section" style="padding-top:80px;">
-    <div class="sec-eyebrow">LATEST</div>
-    <div class="sec-title">NEWS</div>
-    <div id="news-list" style="display:flex;flex-direction:column;gap:16px;">
-      <!-- ニュースは手動でここに追加してください -->
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:24px 28px;">
-        <div style="font-size:11px;letter-spacing:3px;color:var(--muted);margin-bottom:8px;">2026.06.01</div>
-        <div style="font-family:'Shippori Mincho',serif;font-size:20px;font-weight:600;color:#fff;margin-bottom:8px;">公式サイトをオープンしました</div>
-        <div style="font-size:15px;color:#aaa;line-height:1.8;">HOPERION公式サイトをオープンしました。参加者の皆さんはDiscordサーバーをご確認ください。</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- プレイヤーセクション -->
-<div id="players" style="border-top:1px solid var(--border);padding-top:0;">
-  <div id="player-section">
-    <div class="player-sec-title">PLAYER</div>
-    <div class="player-sec-sub" id="player-sub">— / — / —</div>
-    <div class="player-tabs">
-      <button class="ptab active" onclick="filterPlayers('all')">ALL</button>
-      <button class="ptab" onclick="filterPlayers('alive')">SURVIVOR</button>
-      <button class="ptab" onclick="filterPlayers('zombie')">ZOMBIE</button>
-      <button class="ptab" onclick="filterPlayers('dead')">ELIMINATED</button>
-    </div>
-    <div class="pgrid" id="pgrid"><div style="color:var(--muted);font-size:14px;letter-spacing:2px;">サーバーオフライン中 — 最後のデータを表示</div></div>
-  </div>
-</div>
-
-<div id="last" style="text-align:right;font-size:11px;color:#2a2a2a;padding:8px 40px 0;">—</div>
-
-<!-- SNSリンクバー -->
-<div style="border-top:1px solid var(--border);background:var(--bg2);padding:32px 40px;">
-  <div style="max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;">
-    <div style="font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:4px;color:var(--muted);">FOLLOW US</div>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;">
-      <a href="https://www.twitch.tv/hoperionkumakunn" target="_blank" rel="noopener"
-        style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(145,70,255,0.1);border:1px solid rgba(145,70,255,0.3);border-radius:2px;color:#bf94ff;text-decoration:none;font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:1px;transition:all 0.2s;"
-        onmouseover="this.style.background='rgba(145,70,255,0.2)'" onmouseout="this.style.background='rgba(145,70,255,0.1)'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
-        Twitch
-      </a>
-      <a href="https://www.youtube.com/channel/UC5ys7-M5LSYE3YeXcLODl4A" target="_blank" rel="noopener"
-        style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,0,0,0.1);border:1px solid rgba(255,0,0,0.3);border-radius:2px;color:#ff6666;text-decoration:none;font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:1px;transition:all 0.2s;"
-        onmouseover="this.style.background='rgba(255,0,0,0.2)'" onmouseout="this.style.background='rgba(255,0,0,0.1)'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
-        YouTube
-      </a>
-      <a href="https://x.com/HOPERIONkumakun" target="_blank" rel="noopener"
-        style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);border-radius:2px;color:#ccc;text-decoration:none;font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:1px;transition:all 0.2s;"
-        onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='rgba(255,255,255,0.05)'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        X (Twitter)
-      </a>
-      <a href="https://journeymap.info" target="_blank" rel="noopener"
-        style="display:flex;align-items:center;gap:8px;padding:10px 20px;background:rgba(68,136,255,0.1);border:1px solid rgba(68,136,255,0.3);border-radius:2px;color:#88aaff;text-decoration:none;font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:1px;transition:all 0.2s;"
-        onmouseover="this.style.background='rgba(68,136,255,0.2)'" onmouseout="this.style.background='rgba(68,136,255,0.1)'">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-        JourneyMap
-      </a>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <span>HOPERION</span>
-  <span>© 2026 kumakunna. All Rights Reserved.</span>
-</footer>
-
-<!-- モーダル -->
-<div id="overlay" onclick="closeModal(event)">
-  <div id="modal">
-    <div class="mh">
-      <div class="mn" id="m-name">—</div>
-      <button class="mc" onclick="closeModal()">×</button>
-    </div>
-    <div class="ms" id="m-st" style="color:var(--green)">SURVIVOR</div>
-    <div class="mb">
-      <div class="ms-sec">
-        <div class="ms-title">COMBAT</div>
-        <div class="ms-g">
-          <div class="ms-i"><span class="ms-lbl">Kill</span><span class="ms-v" id="m-kill">—</span></div>
-          <div class="ms-i"><span class="ms-lbl">Death</span><span class="ms-v" id="m-death">—</span></div>
-          <div class="ms-i"><span class="ms-lbl">ZombieKill</span><span class="ms-v" id="m-zk">—</span></div>
-          <div class="ms-i"><span class="ms-lbl">Point</span><span class="ms-v" id="m-pt">—</span></div>
-        </div>
-      </div>
-      <div class="ms-sec">
-        <div class="ms-title">SURVIVAL</div>
-        <div class="ms-g">
-          <div class="ms-i"><span class="ms-lbl">Days Survived</span><span class="ms-v" id="m-days">—</span></div>
-          <div class="ms-i"><span class="ms-lbl">Life</span><div class="life-row" id="m-life"></div></div>
-          <div class="ms-i"><span class="ms-lbl">Plan Notes</span><span class="ms-v" id="m-notes">—</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<script>
-var gData = null;
-var gFilter = 'all';
-
-function scrollTo2(id) {
-  var el = document.getElementById(id);
-  if (el) el.scrollIntoView({behavior:'smooth'});
-}
-
-function pst(p) {
-  if (p.eliminated) return {cls:'dead',  badge:'b-dead',  label:'DEFEATED', color:'var(--muted)'};
-  if (p.zombie)     return {cls:'zombie',badge:'b-zombie',label:'ZOMBIE',   color:'var(--red)'};
-  if (p.down)       return {cls:'down',  badge:'b-down',  label:'DOWN',     color:'var(--yellow)'};
-  return                   {cls:'alive', badge:'b-alive', label:'SURVIVOR', color:'var(--green)'};
-}
-
-function buildCard(p) {
-  var s = pst(p);
-  var dots = '';
-  for (var i = 0; i < 3; i++) dots += '<div class="ld'+(i<p.respawn?'':' off')+'"></div>';
-  var onC = p.online ? 'var(--green)' : 'var(--muted)';
-  var onT = p.online ? 'ONLINE' : 'offline';
-  var onD = p.online ? 'on' : 'off';
-  return '<div class="pc '+s.cls+'" onclick="openModal(\''+p.name.replace(/\\/g,'\\\\').replace(/'/g,"\\'")+'\')">'
-    +'<div class="pc-top">'
-      +'<div class="badge '+s.badge+'">'+s.label+'</div>'
-      +'<div class="pc-online" style="color:'+onC+'"><div class="dot '+onD+'"></div>'+onT+'</div>'
-    +'</div>'
-    +'<div class="pc-name'+(p.eliminated?' dead':'')+'">'+p.name+'</div>'
-    +'<div class="pc-stats">'
-      +'<div class="ps"><div class="ps-l">KILL</div><div class="ps-v">'+p.kills+'</div></div>'
-      +'<div class="ps"><div class="ps-l">DAYS</div><div class="ps-v">'+p.survivedDays+'</div></div>'
-      +'<div class="ps"><div class="ps-l">PT</div><div class="ps-v">'+p.points+'</div></div>'
-    +'</div>'
-    +'<div class="life-row">'+dots+'</div>'
-  +'</div>';
-}
-
-function filterPlayers(f) {
-  gFilter = f;
-  document.querySelectorAll('.ptab').forEach(function(b){
-    b.classList.toggle('active', b.textContent.toLowerCase().indexOf(f) >= 0 || (f==='all' && b.textContent==='ALL'));
-  });
-  if (gData) renderPlayers(gData);
-}
-
-function renderPlayers(d) {
-  var all = d.players || [];
-  var filtered;
-  if      (gFilter === 'alive')  filtered = all.filter(function(p){return !p.zombie&&!p.eliminated;});
-  else if (gFilter === 'zombie') filtered = all.filter(function(p){return p.zombie&&!p.eliminated;});
-  else if (gFilter === 'dead')   filtered = all.filter(function(p){return p.eliminated;});
-  else                           filtered = all;
-
-  var grid = document.getElementById('pgrid');
-  if (filtered.length === 0) {
-    grid.innerHTML = '<div style="color:var(--muted);font-size:14px;letter-spacing:2px;grid-column:1/-1;">該当するプレイヤーはいません</div>';
-  } else {
-    grid.innerHTML = filtered.map(buildCard).join('');
-  }
-}
-
-function renderAll(d) {
-  // ヘッダー
-  var svEl = document.getElementById('h-sv');
-  svEl.textContent = d.serverOnline ? '● ONLINE' : '○ OFFLINE';
-  svEl.className   = 'h-chip ' + (d.serverOnline ? 'hc-online' : 'hc-offline');
-
-  var dayEl = document.getElementById('h-day');
-  var session = Math.min(5, Math.ceil(d.day / 10)) || 1;
-  dayEl.textContent = 'SESSION ' + session + '  |  DAY ' + d.day;
-  dayEl.className   = 'h-chip hc-day' + (d.day >= 40 ? ' r' : d.day >= 25 ? ' y' : '');
-
-  // ライブステータス
-  document.getElementById('ls-day').textContent = d.day;
-  document.getElementById('ls-sv').textContent  = d.survivorCount;
-  document.getElementById('ls-zb').textContent  = d.zombieCount;
-
-  // イベントバナー
-  var hasEv = d.specialEvent || (d.events && d.events.length > 0);
-  var banner = document.getElementById('ev-banner');
-  if (hasEv) {
-    banner.style.display = '';
-    var texts = [];
-    if (d.specialEvent) texts.push('⚡ ' + d.specialEvent);
-    if (d.events) {
-      for (var i = 0; i < d.events.length; i++) {
-        var ev = d.events[i];
-        texts.push(typeof ev === 'string' ? ev : ev.name);
-      }
-    }
-    document.getElementById('ev-banner-text').textContent = texts.join('　/　');
-  } else {
-    banner.style.display = 'none';
-  }
-
-  // プレイヤーサブタイトル
-  document.getElementById('player-sub').textContent =
-    '生存 ' + d.survivorCount + ' / ゾンビ ' + d.zombieCount + ' / 脱落 ' + d.eliminatedCount;
-
-  // プレイヤーグリッド
-  renderPlayers(d);
-
-  // 最終更新
-  try {
-    var t = new Date(d.lastUpdated);
-    document.getElementById('last').textContent = 'Last updated: ' + t.toLocaleString('ja-JP');
-  } catch(e){}
-}
-
-function openModal(name) {
-  if (!gData) return;
-  var p = null;
-  for (var i = 0; i < gData.players.length; i++) {
-    if (gData.players[i].name === name) { p = gData.players[i]; break; }
-  }
-  if (!p) return;
-  var s = pst(p);
-  document.getElementById('m-name').textContent  = p.name;
-  document.getElementById('m-st').textContent    = s.label;
-  document.getElementById('m-st').style.color    = s.color;
-  document.getElementById('m-kill').textContent  = p.kills;
-  document.getElementById('m-death').textContent = p.deaths;
-  document.getElementById('m-zk').textContent    = p.zombie ? p.zombiePlayerKills : p.zombieMobKills;
-  document.getElementById('m-pt').textContent    = p.points;
-  document.getElementById('m-days').textContent  = p.survivedDays;
-  document.getElementById('m-notes').textContent = p.notes;
-  var dots = '';
-  for (var i = 0; i < 3; i++) dots += '<div class="ld'+(i<p.respawn?'':' off')+'"></div>';
-  document.getElementById('m-life').innerHTML = dots;
-  document.getElementById('overlay').className = 'show';
-}
-
-function closeModal(e) {
-  if (!e || e.target === document.getElementById('overlay')) {
-    document.getElementById('overlay').className = '';
-  }
-}
-
-document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
-
-async function refresh() {
-  try {
-    var url = 'https://raw.githubusercontent.com/kumakunna/hoperion/main/data/players.json?t=' + Date.now();
-    var res = await fetch(url, {cache:'no-store'});
-    if (!res.ok) return;
-    var d = await res.json();
-    gData = d;
-    renderAll(d);
-  } catch(e){}
-}
-
-refresh();
-setInterval(refresh, 60000);
-</script>
+  <div class="frame f2" aria-hidden="true"><i></i><i><svg viewBox="0 0 10 10" preserveAspectRatio="none"><line x1="0" y1=".25" x2="10" y2="9.75"/></svg></i><i></i><i><svg viewBox="0 0 10 10" preserveAspectRatio="none"><line x1="0" y1="9.75" x2="10" y2=".25"/></svg></i><i></i></div>
+</main>
 </body>
 </html>
